@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---- build stage: install pinned dependencies into an isolated virtualenv ----
-FROM python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b AS builder
+FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e AS builder
 ENV PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /build
@@ -13,7 +13,7 @@ RUN pip install --no-cache-dir -r requirements.txt \
     && pip uninstall -y pip
 
 # ---- runtime stage: only the venv + app code, no build tooling, non-root ----
-FROM python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
 ARG GIT_SHA=unknown
 LABEL org.opencontainers.image.title="order-service" \
       org.opencontainers.image.source="https://github.com/gologolo24/SqopeAI" \
